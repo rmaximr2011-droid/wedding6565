@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background-color: #2b2a28; font-family: 'Montserrat', sans-serif; color: #e8e4dc; padding: 40px 20px; display: flex; justify-content: center; }
+        .card { background: #3d3b38; padding: 60px 30px; width: 100%; max-width: 500px; text-align: center; border: 1px solid #5a5550; }
+        
+        .rings { font-size: 2.5rem; margin-bottom: 20px; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; margin: 0; color: #fff; }
+        .date-line { font-size: 1.2rem; margin: 15px 0; letter-spacing: 1px; }
+        .time-line { font-size: 1.2rem; margin-bottom: 30px; font-weight: 600; color: #ff85a2; }
+        
+        .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 40px 0; }
+        .time-val { display: block; font-size: 1.6rem; font-weight: 600; color: #fff; }
+        .time-label { font-size: 0.6rem; text-transform: uppercase; margin-top: 5px; }
+        
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 280px; margin: 30px auto; font-size: 0.9rem; }
+        .heart-date { color: #ff85a2; font-weight: bold; border: 1px solid #ff85a2; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; margin: auto; }
+        
+        .guest-text { font-family: 'Pinyon Script', cursive !important; font-size: 2rem !important; margin: 40px 0; line-height: 1.4; color: #fff; }
+        
+        .map-placeholder { width: 100%; height: 180px; background: #2b2a28; margin: 20px 0; border: 1px solid #ff85a2; display: flex; align-items: center; justify-content: center; color: #777; font-size: 0.8rem; }
+        
+        .btn { display: block; width: 100%; padding: 18px; border: 2px solid #ff85a2; color: #e8e4dc; text-decoration: none; font-size: 0.9rem; margin-top: 15px; box-sizing: border-box; background: transparent; }
+        .btn-main { background: rgba(255, 133, 162, 0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="rings">💍</div>
+        <h1>Азамат & Эльвира</h1>
+        <div class="date-line">18 июля 2026</div>
+        <div class="time-line">16:00</div>
+
+        <div class="timer">
+            <div><span class="time-val" id="days">0</span><span class="time-label">дней</span></div>
+            <div><span class="time-val" id="hours">0</span><span class="time-label">часов</span></div>
+            <div><span class="time-val" id="mins">0</span><span class="time-label">мин</span></div>
+            <div><span class="time-val" id="secs">0</span><span class="time-label">сек</span></div>
+        </div>
+
+        <div class="cal-grid">
+            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+            <div></div><div></div><div style="opacity: 0.5;">1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+            <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+            <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div class="heart-date">18</div><div>19</div>
+            <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
+            <div>27</div><div>28</div><div>29</div><div>30</div><div>31</div>
+        </div>
+
+        <div class="guest-text">
+            Приглашаем вас стать частью нашего праздника. Нам будет очень приятно провести этот день в вашей компании, отмечая начало нашего общего пути.
+        </div>
+
+        <div>
+            <p>Ждем вас в ресторане «Хванчкара»</p>
+            <strong style="font-size: 1.2rem; display: block; margin-bottom: 10px;">г. Балашиха, ул. Советская, д. 36</strong>
+            <!-- Сюда вставь тег <img src="ссылка_на_твой_скриншот"> -->
+            <div class="map-placeholder">Здесь будет карта</div>
+        </div>
+
+        <a href="https://yandex.ru/maps/?text=Балашиха+Советская+36+ресторан+Хванчкара" target="_blank" class="btn">ПРОЛОЖИТЬ МАРШРУТ</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScAM-3jcv4ljvZYdBEhWWKXGy7QGfvd4V4JeOzcOe_M98i3Bw/viewform?usp=sharing&ouid=116221585021118219584" target="_blank" class="btn btn-main">ПРИНЯТЬ ПРИГЛАШЕНИЕ</a>
+    </div>
+
+    <script>
+        const deadline = new Date("July 18, 2026 16:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const t = deadline - now;
+            document.getElementById("days").innerText = Math.floor(t / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((t % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((t % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("secs").innerText = Math.floor((t % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
